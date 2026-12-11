@@ -15,18 +15,18 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_p47bc")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=38681195]
+[node name="Player" type="CharacterBody2D" unique_id=38681195 groups=["player"]]
 collision_layer = 2
 collision_mask = 5
 floor_block_on_wall = false
 script = ExtResource("1_lvxji")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=815634333]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=815634333 groups=["player"]]
 shape = SubResource("RectangleShape2D_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1449805657]

@@ -13,6 +13,7 @@ offset_right = 954.0
 offset_bottom = 256.0
 mouse_filter = 1
 script = ExtResource("1_ynxw8")
+texture = ExtResource("1_el7iu")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=38782708]
 layout_mode = 0
@@ -52,4 +53,5 @@ clip_text = true
 icon_alignment = 2
 expand_icon = true
 
+[connection signal="button_down" from="HBoxContainer/BuyButton" to="." method="_on_buy_button_button_down"]
 [connection signal="pressed" from="HBoxContainer/BuyButton" to="." method="_on_buy_button_pressed"]

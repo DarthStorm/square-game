@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://do2y25vmglwbe"]
+
+[ext_resource type="Script" uid="uid://ld3f6scwlsqy" path="res://scripts/ui/wave_display.gd" id="1_7uchp"]
+[ext_resource type="Theme" uid="uid://o4k7cbp4wtsm" path="res://themes/main.tres" id="2_brfvq"]
+[ext_resource type="Script" uid="uid://b4u3k2wg7g7bl" path="res://scripts/ui/next_wave.gd" id="3_64bmv"]
+
+[node name="WaveDisplay" type="Control" unique_id=1469499161]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+script = ExtResource("1_7uchp")
+
+[node name="WaveLabel" type="Label" parent="." unique_id=1682923721]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -84.0
+offset_top = 20.0
+offset_right = 84.0
+offset_bottom = 35.0
+grow_horizontal = 2
+theme = ExtResource("2_brfvq")
+text = "Wave: 
+Enemies Left:"
+horizontal_alignment = 1
+
+[node name="NextWave" type="Button" parent="." unique_id=935728708]
+layout_mode = 0
+offset_left = 1029.0
+offset_top = 115.0
+offset_right = 1050.5
+offset_bottom = 128.25
+scale = Vector2(4, 4)
+theme = ExtResource("2_brfvq")
+theme_override_font_sizes/font_size = 4
+script = ExtResource("3_64bmv")
+
+[node name="Label" type="Label" parent="NextWave" unique_id=1793841043]
+layout_mode = 1
+offset_right = 86.0
+offset_bottom = 53.0
+scale = Vector2(0.25, 0.25)
+theme = ExtResource("2_brfvq")
+text = "Next"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="NextWave" to="NextWave" method="_on_pressed"]

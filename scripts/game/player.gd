@@ -1,6 +1,9 @@
 class_name Player
 extends CharacterBody2D
 # hi guys
+
+signal player_death
+
 # constants that determine player movement basics
 const ACCEL = 1200
 const JUMP_HEIGHT = -300
@@ -31,6 +34,11 @@ var godmode = false
 var primary_attack_speed = 0.2 # is var cuz will likely change
 var primary_attack_timer = 0
 
+# gun
+var bullet_level = ShopUpgrades.gun_level
+var bullet_damage = bullet_level * 25
+var bullet_count = bullet_level * 2 - 1
+
 var secondary_attack_speed = 0.3 # is var cuz will likely change
 var secondary_attack_timer = 0
 
@@ -54,12 +62,18 @@ var direction = 0
 var axis = 0
 
 func _ready() -> void:
-	GameData.players.append(self)
 	healthbar.init(max_health)
 	ui_healthbar = get_tree().get_nodes_in_group("healthbar")[0] # check this if something breaks
 	ui_healthbar.update(max_health)
 	ui_coindisplay = get_tree().get_nodes_in_group("coindisplay")[0]
 	ui_coindisplay.init(coins) # interesting
+	
+	# gun
+	ShopUpgrades.gun_level_changed.connect(func(new_bullet_level:int):
+		bullet_level = new_bullet_level
+		bullet_damage = bullet_level * 25
+		bullet_count = bullet_level * 2 - 1
+	)
 
 func shoot() -> PlayerBullet:
 	var bullet:PlayerBullet = playerbullet_scene.instantiate()
@@ -67,8 +81,7 @@ func shoot() -> PlayerBullet:
 	bullet.name = "PlayerBullet"
 	bullet.global_position = global_position
 	bullet.global_rotation = (direction - 1) * PI / 2 # factorization
-	bullet.damage = 25
-	
+	bullet.damage = ShopUpgrades.gun_level * 25
 	return bullet
 	
 
@@ -85,12 +98,26 @@ func _physics_process(delta: float) -> void:
 	# godmode
 	if Input.is_action_just_pressed("godmode"):
 		godmode = not godmode # toggle
+		if godmode:
+			set_collision_mask_value(1, false)
+			set_collision_mask_value(3, false)
+		else:
+			set_collision_mask_value(1, true)
+			set_collision_mask_value(3, true)
 	
 	if godmode:
 		velocity += Vector2(
-			Input.get_axis("left","right") * ACCEL * delta * 60,
-			Input.get_axis("up","down") * ACCEL * delta * 60,
+			Input.get_axis("left","right") * ACCEL * delta,
+			Input.get_axis("up","down") * ACCEL * delta,
 		)
+		
+		# fixed by deepseek to give consistent deceleration
+		# across multiple frame rates
+		# cuz idk how multiplication works with delta atm
+		# was v.x *= 0.8
+		velocity *= pow(0.95, delta * 60.0)
+		if primary_attack_timer <= 0 and Input.get_axis("left","right") != 0:
+			direction = Input.get_axis("left","right")
 	else:
 		# rest of script
 		# gravity
@@ -118,20 +145,21 @@ func _physics_process(delta: float) -> void:
 			# Get the input direction and handle the movement/deceleration.
 			axis = Input.get_axis("left","right")
 			if axis:
-				velocity.x = move_toward(velocity.x,MAX_SPEED*axis, delta*1200)
+				velocity.x = move_toward(velocity.x,MAX_SPEED*axis, delta*ACCEL)
 				# disable looking left and right if animation is playing
 				if primary_attack_timer <= 0:
 					direction = axis
 			else:
 				if is_on_floor():
-					velocity.x *= 0.8
+					velocity.x = move_toward(velocity.x, 0, delta*ACCEL*0.6)
 				else:
-					velocity.x *= 0.9
+					velocity.x = move_toward(velocity.x, 0, delta*ACCEL*0.5)
 	# reset button
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()
 		
 	# physics
+
 	move_and_slide()
 	
 	
@@ -153,11 +181,13 @@ func _physics_process(delta: float) -> void:
 			
 	if Input.is_action_pressed("attack2") and secondary_attack_timer <= 0:
 		secondary_attack_timer = secondary_attack_speed
-		shoot()
-		# when you mod the game a 		#for i in range(9):
-			#var x = shoot()
-			#x.global_position += Vector2(0, (i-5) * 5)
-			#x.rotate((i-5) / PI / 2 * direction)bit TOO much
+		# when you mod the game a bit TOO much that it becomes a feature
+		for i in range(bullet_count):
+			var x = shoot()
+			x.global_position += Vector2(0, (i-bullet_count/2) * bullet_count/2)
+			x.rotate((i-bullet_count/2) / PI / 2 * direction)
+
+		secondary_attack_timer = secondary_attack_speed
 
 			
 	# spriting time
@@ -172,8 +202,15 @@ func _physics_process(delta: float) -> void:
 	# debug
 	if show_coords:
 		coordsdisplay.text = "(" + str(round(global_position.x)) +"," + str(round(global_position.y)) + ")"
+		
+	
+	
 	
 func take_damage(damage:float,from_position:Vector2):
+	if godmode:
+		# dont.
+		return
+	
 	# die check goes here
 	health -= damage
 	
@@ -183,12 +220,13 @@ func take_damage(damage:float,from_position:Vector2):
 		kill()
 
 	
-	var magnitude = damage * 2
+	var magnitude = damage * 50	
 	# repel
-	var vect:Vector2 = from_position - global_position
+	var vect:Vector2 = (from_position - global_position).normalized()
 	velocity = -vect * magnitude
 	
 	air_jumps_left = 1
+	
 	
 func add_coins(num_coins:int) -> void:
 	# when player gets some coins
@@ -204,10 +242,4 @@ func remove_coins(num_coins:int) -> void:
 
 func kill():
 	health = 0
-	call_deferred("restart")
-
-func restart():
-	if get_tree():
-		get_tree().reload_current_scene()
-	else:
-		print("tree cannot be acquired TwT")
+	player_death.emit()

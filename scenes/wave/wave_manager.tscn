@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://i2ys1kdqdo41"]
+
+[ext_resource type="Script" uid="uid://cltwgt852ru0e" path="res://scripts/game/wave/wave_manager.gd" id="1_8awxh"]
+
+[node name="WaveManager" type="Node" unique_id=1648499184]
+script = ExtResource("1_8awxh")
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=816974587]
+wait_time = 0.25
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_timer_timeout"]

@@ -34,18 +34,23 @@ static var placeholder_upgrade_icon:Texture2D = preload("res://assets/textures/p
 		if is_node_ready() and Engine.is_editor_hint():
 			upgrade_icon.texture = value
 
-
 func _ready() -> void:
 	title_label.text = title
 	description_label.text = description
 	upgrade_icon.texture = texture
 	buy_button.text = str(cost) + " "
-	
-
-
 
 func _on_buy_button_pressed() -> void:
-	var player:Player = GameData.players[0]
+	var player:Player = get_tree().get_nodes_in_group("player")[0]
 	if player.coins >= cost:
 		player.coins -= cost
 		ShopUpgrades.call_upgrade(upgrade_string)
+		if not player.godmode:
+			buy_button.disabled = true
+
+func _on_buy_button_button_down() -> void:
+	var player:Player = get_tree().get_nodes_in_group("player")[0]
+	player.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	if player.godmode:
+		player.add_coins(cost)
+	player.process_mode = Node.PROCESS_MODE_INHERIT

@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://bll37h1vygnpd" path="res://scenes/ui/coin_display.tscn" id="11_htlhs"]
 [ext_resource type="Texture2D" uid="uid://cylkq2r1wn53u" path="res://assets/textures/ui/shop.png" id="12_mfq64"]
 [ext_resource type="Script" uid="uid://cxfw6toaoppms" path="res://scripts/ui/shop_button.gd" id="12_wrkmn"]
+[ext_resource type="PackedScene" uid="uid://do2y25vmglwbe" path="res://scenes/ui/wave_display.tscn" id="15_28fq0"]
+[ext_resource type="Script" uid="uid://deky3yqvide0q" path="res://scripts/ui/death_screen.gd" id="16_ii5g7"]
+[ext_resource type="Theme" uid="uid://o4k7cbp4wtsm" path="res://themes/main.tres" id="16_m01xj"]
 
 [node name="UI" type="CanvasLayer" unique_id=470350275]
 
@@ -138,6 +141,96 @@ size_flags_vertical = 0
 texture_normal = ExtResource("7_24e4x")
 script = ExtResource("8_24e4x")
 
+[node name="WaveDisplay" parent="." unique_id=1469499161 instance=ExtResource("15_28fq0")]
+
+[node name="DeathHandler" type="Control" parent="." unique_id=1385917551]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+script = ExtResource("16_ii5g7")
+
+[node name="Label" type="Label" parent="DeathHandler" unique_id=685934610]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -224.0
+offset_top = -98.0
+offset_right = 224.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("16_m01xj")
+theme_override_font_sizes/font_size = 64
+text = "You Died!"
+
+[node name="PlayAgain" type="Button" parent="DeathHandler" unique_id=476618895]
+layout_mode = 0
+offset_left = 218.0
+offset_top = 353.0
+offset_right = 292.75
+offset_bottom = 371.75
+scale = Vector2(4, 4)
+theme = ExtResource("16_m01xj")
+theme_override_font_sizes/font_size = 4
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="DeathHandler/PlayAgain" unique_id=435608651]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.5
+offset_top = -3.875
+offset_right = 220.5
+offset_bottom = 28.125
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+theme = ExtResource("16_m01xj")
+theme_override_font_sizes/font_size = 32
+text = "Play Again"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackToMenu" type="Button" parent="DeathHandler" unique_id=1124411247]
+layout_mode = 0
+offset_left = 562.0
+offset_top = 353.0
+offset_right = 660.5
+offset_bottom = 371.75
+scale = Vector2(4, 4)
+theme = ExtResource("16_m01xj")
+theme_override_font_sizes/font_size = 4
+metadata/_edit_group_ = true
+
+[node name="Label" type="Label" parent="DeathHandler/BackToMenu" unique_id=1514128803]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -4.0
+offset_right = 280.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+theme = ExtResource("16_m01xj")
+theme_override_font_sizes/font_size = 32
+text = "Back To Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="pressed" from="GameControls/MarginContainer/HBoxContainer/Exit" to="GameControls/MarginContainer/HBoxContainer/Exit" method="_on_pressed"]
 [connection signal="ready" from="GameControls/MarginContainer/HBoxContainer/Exit" to="GameControls/MarginContainer/HBoxContainer/Exit" method="_on_ready"]
 [connection signal="pressed" from="GameControls/MarginContainer/HBoxContainer/Shop" to="GameControls/MarginContainer/HBoxContainer/Shop" method="_on_pressed"]
@@ -148,3 +241,5 @@ script = ExtResource("8_24e4x")
 [connection signal="ready" from="GameControls/MarginContainer/HBoxContainer/Pause" to="GameControls/MarginContainer/HBoxContainer/Pause" method="_on_ready"]
 [connection signal="pressed" from="GameControls/MarginContainer/HBoxContainer/Play" to="GameControls/MarginContainer/HBoxContainer/Play" method="_on_pressed"]
 [connection signal="ready" from="GameControls/MarginContainer/HBoxContainer/Play" to="GameControls/MarginContainer/HBoxContainer/Play" method="_on_ready"]
+[connection signal="pressed" from="DeathHandler/PlayAgain" to="DeathHandler" method="_on_play_again_pressed"]
+[connection signal="pressed" from="DeathHandler/BackToMenu" to="DeathHandler" method="_on_back_to_menu_pressed"]

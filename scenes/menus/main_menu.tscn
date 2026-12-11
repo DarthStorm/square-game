@@ -55,7 +55,25 @@ offset_bottom = 50.0
 grow_horizontal = 2
 theme = ExtResource("2_6bivr")
 theme_override_font_sizes/font_size = 16
-text = "Square Game v0.0.1"
+text = "Square Game v0.0.11"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Pre-Alpha" type="Label" parent="MainMenuUI/Control" unique_id=1819519978]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.11111111
+anchor_right = 0.5
+anchor_bottom = 0.11111111
+offset_left = -144.0
+offset_right = 144.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme = ExtResource("2_6bivr")
+theme_override_font_sizes/font_size = 8
+text = "Pre-Alpha Build"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true

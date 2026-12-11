@@ -29,7 +29,7 @@ func init_from_enemy() -> void:
 	
 func get_closest_player(radius:float = 9999999): # -> Player or null
 	var radius_squared = radius * radius # square the radius
-	var players = GameData.players
+	var players = get_tree().get_nodes_in_group("player")
 	if players.is_empty():
 		print("No players...")
 		return null

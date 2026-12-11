@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c1mefcbxbi024"]
+
+[ext_resource type="Script" uid="uid://bk763moj33k3v" path="res://scripts/game/wave/wave_spawner.gd" id="1_fpbv5"]
+[ext_resource type="Texture2D" uid="uid://c6t5ednntdls5" path="res://assets/textures/enemies/portal.png" id="2_2mjdi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arx8x"]
+atlas = ExtResource("2_2mjdi")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ysmh"]
+atlas = ExtResource("2_2mjdi")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a68nv"]
+atlas = ExtResource("2_2mjdi")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3hx4n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arx8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ysmh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a68nv")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 15.0
+}]
+
+[node name="WaveSpawner" type="Node2D" unique_id=1886813086]
+script = ExtResource("1_fpbv5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1654427562]
+sprite_frames = SubResource("SpriteFrames_3hx4n")
+animation = &"new_animation"
+autoplay = "new_animation"
+frame_progress = 0.52477676

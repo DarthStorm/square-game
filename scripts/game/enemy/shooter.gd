@@ -1,13 +1,14 @@
 class_name Shooter
 extends Enemy
 
-var bullet_scene = preload("res://scenes/enemies/bullet.tscn")
 
+var bullet_scene = preload("res://scenes/enemies/bullet.tscn")
 
 var shooting = false
 var shoot_cd = 0
 
 func _init() -> void:
+	damage_particle = preload("res://scenes/particles/shooter_damaged_particle.tscn") # summon on death
 	health = 50
 
 func handle_shoot_cd(delta:float) -> void:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://c14mc5unefke5"]
+[gd_scene format=3 uid="uid://c14mc5unefke5"]
 
 [ext_resource type="Script" uid="uid://d25esr74n6hwy" path="res://scripts/game/playerbullet.gd" id="1_g3dr4"]
 [ext_resource type="Texture2D" uid="uid://cswg5rmiciif2" path="res://assets/textures/player/skills/playerbullet.png" id="2_g3dr4"]
@@ -17,17 +17,17 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="bullet" type="Node2D"]
+[node name="bullet" type="Node2D" unique_id=290446442]
 script = ExtResource("1_g3dr4")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1529102541]
 collision_layer = 0
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=766618564]
 shape = SubResource("RectangleShape2D_y25gk")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1199812008]
 sprite_frames = SubResource("SpriteFrames_l5glv")
 autoplay = "default"
 

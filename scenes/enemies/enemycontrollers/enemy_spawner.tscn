@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dsw6qs3bes6fs"]
+[gd_scene format=3 uid="uid://dsw6qs3bes6fs"]
 
 [ext_resource type="Script" uid="uid://cspdj15fuu5k1" path="res://scripts/game/enemy/enemy_spawner.gd" id="1_a68nv"]
 [ext_resource type="Texture2D" uid="uid://c6t5ednntdls5" path="res://assets/textures/enemies/portal.png" id="2_a68nv"]
@@ -27,15 +27,15 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8ysmh")
 }],
-"loop": true,
+"loop": 1,
 "name": &"new_animation",
 "speed": 10.0
 }]
 
-[node name="EnemySpawner" type="Node2D"]
+[node name="EnemySpawner" type="Node2D" unique_id=1583766042]
 script = ExtResource("1_a68nv")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=763510035]
 sprite_frames = SubResource("SpriteFrames_v3knk")
 animation = &"new_animation"
 autoplay = "new_animation"

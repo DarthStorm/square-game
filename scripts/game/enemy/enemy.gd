@@ -19,6 +19,9 @@ const MAX_SPEED = 170 * 0.6
 
 var coin_scene = preload("res://scenes/collectibles/coin.tscn") # summon on death
 
+# override in derived classes
+var damage_particle = preload("res://scenes/particles/enemy_damaged_particle.tscn") # summon on death
+
 
 # coyote time
 var airtime = 999
@@ -38,6 +41,8 @@ var direction = 1
 func _ready() -> void:
 	health_bar.init(health)
 	health_bar.update(health)
+	add_to_group("enemies")
+	EnemyData.enemy_spawned.emit()
 
 # methods of default enemy
 func handle_stun_timer(delta:float) -> void:
@@ -136,10 +141,22 @@ func take_damage(dmg:float,from_position:Vector2,kbup:bool=false):
 
 func kill():
 	# die
+	# spawn coin
 	var coin:Coin = coin_scene.instantiate()
 	get_parent().call_deferred("add_child", coin) # avoid conflicts with physics engine
 	coin.global_position = global_position
-	
 	coin.from_enemy = true
 	
+	# spawn particles
+	var p:GPUParticles2D = damage_particle.instantiate()
+	get_tree().get_first_node_in_group("game").get_child(0).add_child(p) # fix the index if something breaks
+	p.global_position = global_position
+	p.name = "EnemyDamagedParticle" # change to use class name
+	p.restart()
+	
+	# to make it not contribute to total enemy count
+	remove_from_group("enemies")
+	# tell everyone it died
+	EnemyData.enemy_died.emit()
+	# die for real
 	queue_free()

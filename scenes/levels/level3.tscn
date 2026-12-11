@@ -1,0 +1,51 @@
+[gd_scene format=4 uid="uid://356uwmou3o5j"]
+
+[ext_resource type="TileSet" uid="uid://b5ncxc40h7twq" path="res://assets/tilesets/collision.tres" id="1_i5wwg"]
+[ext_resource type="PackedScene" uid="uid://bimc6rrd7jev2" path="res://scenes/player/player.tscn" id="3_l2tqd"]
+[ext_resource type="AudioStream" uid="uid://c81bs4uxi28ks" path="res://assets/audio/peakmusic.ogg" id="4_4uu0m"]
+[ext_resource type="Theme" uid="uid://73hw45bcq2rc" path="res://themes/pixeloperator.tres" id="5_ul6p5"]
+[ext_resource type="PackedScene" uid="uid://bta3dct5gg3qp" path="res://scenes/killzone.tscn" id="6_kumsp"]
+[ext_resource type="PackedScene" uid="uid://c1mefcbxbi024" path="res://scenes/wave/wave_spawner.tscn" id="7_f7rt6"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jwb57"]
+distance = -236.0
+
+[node name="Level" type="Node2D" unique_id=413924638]
+
+[node name="TileMaps" type="Node" parent="." unique_id=1430077185]
+
+[node name="Collision" type="TileMapLayer" parent="TileMaps" unique_id=386969492]
+tile_map_data = PackedByteArray("AAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAADAAEAAQAAAAAAAAD9/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD6/wAAAQABAAAAAAD6////AQABAAAAAAD6//7/AQABAAAAAAD6//3/AQABAAAAAAD5//3/AQAAAAAAAAD5//7/AQAAAAAAAAD5////AQAAAAAAAAD5/wAAAQAAAAAAAAD5/wEAAQAAAAAAAAD5//z/AQAAAAAAAAD6//z/AQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAALAAEAAQAAAAAAAAANAAEAAQAAAAAAAAAOAAEAAQAAAAAAAAAPAAEAAQAAAAAAAAAFAPz/AQAAAAAAAAAGAPz/AQAAAAAAAAAHAPz/AQAAAAAAAAAIAPz/AQAAAAAAAAAFAP3/AQABAAAAAAAFAP7/AQABAAAAAAAFAP//AQABAAAAAAAIAP3/AQABAAAAAAAIAP7/AQABAAAAAAAIAP//AQABAAAAAAAGAP//AQADAAAAAAAHAP//AQADAAAAAAAGAP3/AQADAAAAAAAGAP7/AQADAAAAAAAHAP7/AQADAAAAAAAHAP3/AQADAAAAAAAQAAEAAQAAAAAAAAARAAEAAQAAAAAAAAASAAEAAQAAAAAAAAATAAEAAQAAAAAAAAAUAAEAAQAAAAAAAAAVAAEAAQAAAAAAAAAWAAEAAQAAAAAAAAAXAAEAAQAAAAAAAAAYAAEAAQAAAAAAAAAZAAEAAQAAAAAAAAAaAAAAAQAAAAAAAAAaAAEAAQAAAAAAAAAaAPz/AQAAAAAAAAAaAP3/AQAAAAAAAAAaAP7/AQAAAAAAAAAaAP//AQAAAAAAAAAFAAAAAQABAAAAAAAIAAAAAQABAAAAAAAGAAAAAQADAAAAAAAHAAAAAQADAAAAAAADAAAAAQACAAUAAAAEAAAAAQAAAAQAAAACAAEAAQAAAAAAAAAQAPz/AQABAAUAAAARAPz/AQABAAUAAAASAPz/AQABAAUAAAATAPz/AQABAAUAAAAUAPz/AQABAAUAAAAZAAAAAQADAAAAAAAYAAAAAQADAAAAAAAZAP//AQADAAAAAAA=")
+tile_set = ExtResource("1_i5wwg")
+
+[node name="Player" parent="." unique_id=664577487 instance=ExtResource("3_l2tqd")]
+z_index = 20
+position = Vector2(10, -4)
+
+[node name="bgm" type="AudioStreamPlayer" parent="." unique_id=1271616592]
+stream = ExtResource("4_4uu0m")
+autoplay = true
+parameters/looping = true
+
+[node name="HealthDisplay" type="Label" parent="." unique_id=322723520]
+offset_left = -68.0
+offset_top = -40.0
+offset_right = 23.0
+offset_bottom = -28.0
+theme = ExtResource("5_ul6p5")
+text = "We meet again."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Killzone" parent="." unique_id=1368493127 instance=ExtResource("6_kumsp")]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1474504433]
+shape = SubResource("WorldBoundaryShape2D_jwb57")
+
+[node name="Enemies" type="Node" parent="." unique_id=264547695]
+
+[node name="WaveSpawner" parent="Enemies" unique_id=1886813086 instance=ExtResource("7_f7rt6")]
+position = Vector2(295, -82)
+
+[connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]

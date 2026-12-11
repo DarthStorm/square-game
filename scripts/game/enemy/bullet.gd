@@ -35,10 +35,9 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		
 func destroy() -> void:
 	var p:GPUParticles2D = parry_particle.instantiate()
+	get_tree().get_first_node_in_group("game").get_child(0).add_child(p) # fix the index if something breaks
 	p.global_position = global_position
 	p.name = "ParryParticle"
 	p.restart()
-	
-	get_tree().get_first_node_in_group("game").get_child(1).add_child(p) # fix the index if something breaks
 	queue_free()
 	
